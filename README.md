@@ -19,14 +19,13 @@ cd school_api
 
 ```bash
 py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install "fastapi[standard]" pytest httpx
+.\.venv\Scripts\python.exe -m pip install "fastapi[standard]" pytest httpx
 ```
 
 ## Run the API
 
 ```bash
-python -m uvicorn app.main:app --reload
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
 The development server is available at `http://localhost:8000`:
@@ -61,7 +60,7 @@ Course fields require a code (1–20 characters), title (1–100), description (
 Run these commands from the project folder with its virtual environment active:
 
 ```powershell
-python -m pytest -q
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
 Run one test level at a time:
