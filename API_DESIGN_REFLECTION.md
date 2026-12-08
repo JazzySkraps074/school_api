@@ -97,6 +97,9 @@ However, while `\docs` fulfills its purpose in the API, there are some minor dis
 School API only uses synchronous API design, due to being simpler to work with and build endpoints and routes for. An example of such is with `GET/courses`, which uses `def` for its methods, as well as reads from an in-memory list. However, if I were to add or change a part of my design that should-be-async in the future, I could change `GET /courses/{course_id}/offerings`, for instance. The change would make it become `async def`, and therefore, would make waiting for a response from another HTTP service 
 more efficient.
 
+In contrast, there are also some risks when calling a synchronous database inside an async route, such as the server being blocked while waiting to receive a request. Since everything in this API is async, one way of making it useful if it were added is adding an async database driver, or calling an external system to check schedules.
+
+
 ## API Testing & Conformance
 The API uses integration testing, which involves using TestClient to exercise API routes. I went for integration testing because it showcases how well the routers, services, repositories, and databases in the API work with each other, as opposed to unit tests which only involve one service layer and how it works in isolation. 
 
