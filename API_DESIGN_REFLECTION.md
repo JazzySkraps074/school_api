@@ -86,7 +86,7 @@ From the images above, the client can learn which fields to send in a request (`
 
 However, while `\docs` fulfills its purpose in the API, there are some minor discrepancies between documentation information and actual behavior. For example, in `DELETE /course/{course_id}`, `\docs` documents 204 when a course is successfully deleted, but does not show the error codes `409` when a course still has offerings, or `404` if the course does not exist from the actual behavior of the route. This was a known gap and to close it, I would document the error responses in the route's decorator and test them in the conformance test. The documentation is shown below:
 
-![FastAPI documentation showing DELETE /courses responses](docs/images/delete_offerings-docs.png)
+![FastAPI documentation showing DELETE /courses responses](docs/images/delete_courses-docs.png)
 
 ## Synchronous vs. Asynchronous API Design
 
