@@ -3,6 +3,22 @@
 Repository Link: https://github.com/JazzySkraps074/school_api
 
 ## Client-Server Architecture Reflection
+In the school API, the client is the web browser page at ```docs```, which sends HTTP requests to the server, which is the FastAPI app served by Uvicorn that receives the request from a client. Overall, the relationship between the two is a round trip between the client and server, both with their own responsibilities, which has a cycle of the client sending requests, which is received by the server to come up with a response to send back to the client.
+
+In the case where a change needs to be made with either the client or server, one possible option is replacing the ```docs``` browser page client with a mobile app, which would make the architecture still easy to design due to the server staying the same overall.
+
+An example I have found in the code for the client and server being more tightly coupled than they should be is with one of my integration tests:
+```bash
+def test_list_courses_returns_courses(client):
+    response = client.get("/courses")
+
+    assert response.status_code == 200
+    data = response.json()
+    assert len(data) == 2
+    assert data[0]["code"] == "BIO101"
+    assert data[1]["code"] == "MATH101"
+```
+The test above checks whether ```/courses``` returns all courses when a ```GET``` request is made to the server. How it shows the client and server are tightly coupled, is that it always expects ```/courses``` to return exactly two courses in a specific order, therefore making the client depend on the server's sample data and its order to pass. To mend this, a client should rather identify courses by their fields and IDs, rather than a particular order set in the test.
 
 ## Service Decomposition
 The backend of this API is broken up into several parts, each with their own functions: routers, schemas, and services. 
@@ -24,8 +40,32 @@ In this project, request handling aided by the routers is stateless, since no me
 Overall, the request handling of Courses and Offerings is stateless, while the Course and Offering records stored in memory are stateful while the server connection lasts.
 
 ## REST API & Resource Design
+In this project, the core resources are Courses and Offerings, with each Course having its own set of Offerings. The URLs are listed below, with respective operations and status codes: 
+
+| Method | Path | Operation | Successful status |
+|---|---|---|---|
+| `GET` | `/` | API introduction (public) | `200` |
+| `GET` | `/health` | Health check (public) | `200` |
+| `GET` | `/courses` | List Courses | `200` |
+| `GET` | `/courses/{course_id}` | Get one Course | `200` |
+| `POST` | `/courses` | Create a Course | `201` |
+| `PUT` | `/courses/{course_id}` | Replace a Course | `200` |
+| `DELETE` | `/courses/{course_id}` | Delete a Course | `204` |
+| `GET` | `/offerings` | List Offerings | `200` |
+| `GET` | `/offerings/{offering_id}` | Get one Offering | `200` |
+| `POST` | `/offerings` | Create an Offering | `201` |
+| `PUT` | `/offerings/{offering_id}` | Replace an Offering | `200` |
+| `DELETE` | `/offerings/{offering_id}` | Delete an Offering | `204` |
+| `GET` | `/courses/{course_id}/offerings` | List a Course's Offerings | `200` |
+
+My reason for designing the resources this way, is to demonstrate all the main REST API routes that can be used in a request: ```GET```, ```PUT```, ```POST```, ```DELETE```, both for making a request for all resources or a single one in the API. It is also possible to view the Offerings of each Course. 
+
+However, while these URLs work, I would want to redesign the `/offerings/{offering_id}` route to make the URL of an individual offering show which course it belongs to, thus making the relationship between courses and offerings clearer.
+
+Because of this design I came up with, there are no significant departures from REST conventions, and I believe it was the right call because the API is able to request and receive responses properly even without any unique differences from typical REST API design.
 
 ## HTTP Methods, CRUD & Response Design
+From the table in the above session, the 
 
 ## API Specification & Documentation
 
@@ -36,6 +76,6 @@ The API uses integration testing, which involves using TestClient to exercise AP
 
 With the conformance test, I designed it as a way of verifying the OpenAPI contract for the API and for checking the paths and methods of the API, such as ```GET``` and ```DELETE```, and making sure they accurately follow the description applied to them. It works by getting the route definitions from paths, a URL route in the API that enables the endpoints in the routers for Courses and Offerings each to be checked.
 
-One of the bugs caught and checked by the integration tests involved a test that prevented courses from being deleted if there were still offerings. The specific bug in the code was one where the error status code ```409``` would not display after attempting to delete a course with offerings and a course is successfully deleted when it should not be. Therefore, implementation of this test allowed me to fix that bug in the router in ```app/routers/course.py```
+One of the bugs caught and checked by the integration tests involved a test that prevented courses from being deleted if there were still offerings. The specific bug in the code was one where the error status code ```409``` would not display after attempting to delete a course with offerings and a course is successfully deleted when it should not be. Therefore, implementation of this test allowed me to fix that bug in the router in ```app/routers/course.py```.
 
 ## Real-World Grounding & Lessons Learned
