@@ -101,7 +101,7 @@ school_api/
 │   └── storage.py
 ├── tests/
 │   ├── conformance/
-│   │   ├── test_openapi_contract.py
+│   │   └── test_openapi_contract.py
 │   ├── integration/
 │   │   ├── test_courses.py
 │   │   └── test_offerings.py
