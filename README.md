@@ -105,9 +105,6 @@ school_api/
 │   ├── integration/
 │   │   ├── test_courses.py
 │   │   └── test_offerings.py
-│   ├── unit/
-│   │   ├── test_course_services.py
-│   │   └── test_offering_services.py
 │   └── conftest.py
 ├── .gitignore
 └── README.md
