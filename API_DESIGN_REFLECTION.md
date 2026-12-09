@@ -109,3 +109,8 @@ One of the bugs caught and checked by the integration tests involved a test that
 
 
 ## Real-World Grounding & Lessons Learned
+One real-life concern addressed in this project is data integrity, specifically involving the rule set by sending the request `DELETE /courses`, that being status code `409 Conflict` being returned if a course is attempted to be deleted while still having offerings. Data integrity is shown here, since the offerings of a course are what keeps them organized, since offerings without a parent course would point to a nonexistent course, which could cause confusion in enrollment and scheduling in a school system.
+
+If I were to rebuild the API layer today, I would want to include more features, such as authentication and authorization, asynchronous functionality, and error and exception handling, in order to have the code be more complete and function properly as a useful, real life product.
+
+I have used AI tools, primarily ChatGPT and Codex, to help break down the project into manageable tasks and to provide drafts of code for me to build on and improve. An example is with the integration tests, where I had the AI generate a rough draft of the first couple of tests in `tests/integration/test_courses.py`, then I looked through the generated code, cleaned up any mistakes or discrepancies in the code, and used it as a blue print to build all the other tests in `tests/integration/test_courses.py` and `tests/integration/test_offerings.py`. Overall, I used AI tools to help build the code, but not using the exact output as the code in the project.
