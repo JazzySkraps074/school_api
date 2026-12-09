@@ -66,12 +66,10 @@ Run these commands from the project folder with its virtual environment active:
 Run one test level at a time:
 
 ```bash
-python -m pytest tests/unit
 python -m pytest tests/integration
 python -m pytest tests/conformance
 ```
 
-- Unit tests call service functions directly.
 - Integration tests use TestClient to exercise API routes.
 - The conformance test checks the generated OpenAPI paths and methods.
 
